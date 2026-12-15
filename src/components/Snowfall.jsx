@@ -37,10 +37,7 @@ export default function Snowfall() {
     const resize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      const count = Math.min(
-        180,
-        Math.round((width * height) / 14000),
-      );
+      const count = Math.min(180, Math.round((width * height) / 14000));
       flakes = Array.from({ length: count }, () => makeFlake(true));
     };
 
