@@ -5,6 +5,7 @@ import "./index.css";
 import "./styles/components.css";
 import "./styles/offensive.css";
 import "./styles/christmas.css";
+import "./styles/halloween.css";
 import { printConsoleBanner } from "./lib/console-banner";
 
 printConsoleBanner();

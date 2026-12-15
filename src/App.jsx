@@ -9,9 +9,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import CommandPalette from "./components/CommandPalette";
 import MatrixRain from "./components/MatrixRain";
 import Snowfall from "./components/Snowfall";
+import BatSwarm from "./components/BatSwarm";
+import Cobwebs from "./components/Cobwebs";
+import { SantaHat, WitchHat } from "./components/SeasonalHats";
 import { buildCommands } from "./lib/commands";
 import { useKonami } from "./lib/konami";
-import { isChristmasSeason } from "./lib/season";
+import { isChristmasSeason, isHalloweenSeason } from "./lib/season";
 import Home from "./features/home/Home";
 import Accordion from "./components/Accordion";
 import { ArrowIcon } from "./components/SiteUI";
@@ -183,31 +186,10 @@ function Header({ onOpenPalette }) {
               alt=""
             />
             <span className="brand-hat" aria-hidden="true">
-              <svg viewBox="0 0 64 48" fill="none">
-                <path
-                  d="M9 41C6 22 16 7 30 9c15 2 27 6 25 14-1 5-8 8-12 18z"
-                  fill="#c0392f"
-                />
-                <path d="M30 9c15 2 27 6 25 14-1 5-8 8-12 18z" fill="#9e2b23" />
-                <circle cx="55" cy="22" r="7.5" fill="#f4f8ff" />
-                <rect
-                  x="4"
-                  y="37"
-                  width="46"
-                  height="12"
-                  rx="6"
-                  fill="#f4f8ff"
-                />
-                <rect
-                  x="7"
-                  y="39"
-                  width="40"
-                  height="4"
-                  rx="2"
-                  fill="#ffffff"
-                  opacity="0.65"
-                />
-              </svg>
+              <SantaHat />
+            </span>
+            <span className="brand-witch" aria-hidden="true">
+              <WitchHat />
             </span>
           </span>
           <span className="brand-name">
@@ -799,14 +781,27 @@ export default function App() {
   const closeMatrix = useCallback(() => setMatrix(false), []);
   useKonami(openMatrix);
 
-  // Seasonal theming: the Christmas layer (festive accents + ambient snow) is
-  // on only during the holiday window.
-  const festive = isChristmasSeason();
+  // Seasonal theming: each layer (accents + an ambient effect) is on only during
+  // its window — Christmas in December, Halloween in October. In dev only, a
+  // ?season=christmas|halloween|none query param forces one for previewing.
+  const seasonOverride = import.meta.env.DEV
+    ? new window.URLSearchParams(window.location.search).get("season")
+    : null;
+  const festive = seasonOverride
+    ? seasonOverride === "christmas"
+    : isChristmasSeason();
+  const spooky = seasonOverride
+    ? seasonOverride === "halloween"
+    : isHalloweenSeason();
   useEffect(() => {
     const root = document.documentElement;
     root.classList.toggle("is-christmas", festive);
-    return () => root.classList.remove("is-christmas");
-  }, [festive]);
+    root.classList.toggle("is-halloween", spooky);
+    return () => {
+      root.classList.remove("is-christmas");
+      root.classList.remove("is-halloween");
+    };
+  }, [festive, spooky]);
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -891,6 +886,8 @@ export default function App() {
       {page}
       <Footer />
       {festive && path === "/" && <Snowfall />}
+      {spooky && path === "/" && <BatSwarm />}
+      {spooky && <Cobwebs />}
       {paletteOpen && (
         <CommandPalette
           commands={commands}

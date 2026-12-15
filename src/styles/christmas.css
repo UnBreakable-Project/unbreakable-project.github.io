@@ -107,7 +107,7 @@ html.is-christmas .home .hero-object {
     transparent 70%
   );
 }
-html.is-christmas .home .hero-object > img {
+html.is-christmas .home .hero-object img {
   filter: drop-shadow(0 16px 44px rgba(192, 57, 47, 0.38));
 }
 html.is-christmas .home .hero h1 em {

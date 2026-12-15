@@ -63,6 +63,24 @@ enhancement); the static build HTML carries no festive markup until the app
 runs. To retire the theme, remove the `christmas.css` import in `main.jsx`, the
 `<Snowfall />` render in `App.jsx`, and this file.
 
+## Seasonal Halloween layer
+
+`halloween.css` mirrors the Christmas layer under `html.is-halloween`, which
+`App.jsx` adds whenever `isHalloweenSeason()` is true — all of October, in
+`America/Sao_Paulo`, no hard-coded year. It adds: ambient **bats** drifting and
+flapping on the home page (`components/BatSwarm.jsx`, a pointer-events-none canvas
+that does not mount under reduced motion), static **spider webs** in the page
+corners on every route (`components/Cobwebs.jsx` — the top pair sits above the
+sticky header, the bottom pair over the content), a pumpkin-orange accent recolour
+(orange primary buttons, selection, eyebrows, headings and footer sign-off), an
+orange/purple haunted glow on the hero, an orange header rule, and a **witch hat**
+on the wolf mark and the hero logo. The hats (`.brand-witch`, `.hero-witch`) share
+the inline-SVG + `--hat-*` variable pattern of the Christmas hats, drawn by
+`components/SeasonalHats.jsx` (`SantaHat`, `WitchHat`). As with Christmas, only
+shared `.primary` controls and the home page are recoloured, so event pages keep
+their palettes. Retire it the same way: drop the import, the `<BatSwarm />` render
+and this file.
+
 ## Offensive-security layer
 
 `offensive.css` (loaded last) holds the terminal idiom: typed prompt, the
