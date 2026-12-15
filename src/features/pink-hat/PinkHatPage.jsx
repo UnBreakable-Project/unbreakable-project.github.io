@@ -163,7 +163,7 @@ function Podium({ eyebrow, title, description, places }) {
       <p className="ph-lede">{description}</p>
       {/* DOM order is 1, 2, 3 for reading; CSS lays it out as 2-1-3. */}
       <ol className="ph-podium" aria-label="Pódio">
-        {places.map(({ place, label, medal }) => (
+        {places.map(({ place, label, medal, name }) => (
           <li
             key={place}
             className={`ph-place ph-place-${place}`}
@@ -172,6 +172,7 @@ function Podium({ eyebrow, title, description, places }) {
             <Trophy place={place} />
             <div className="ph-step">
               <span className="ph-plate">{label}</span>
+              {name ? <span className="ph-winner">{name}</span> : null}
             </div>
           </li>
         ))}

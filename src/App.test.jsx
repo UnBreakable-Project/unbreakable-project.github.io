@@ -637,7 +637,7 @@ describe("UnBreakable", () => {
     ).toHaveAttribute("aria-live", "polite");
   });
 
-  it("renders the podium and the extra sections without naming winners", () => {
+  it("renders the podium with the winners and the extra sections", () => {
     window.history.replaceState({}, "", "/eventos/ctf-pink-hat");
     renderApp();
 
@@ -645,8 +645,11 @@ describe("UnBreakable", () => {
     const places = within(podium).getAllByRole("listitem");
     expect(places).toHaveLength(3);
     expect(places[0]).toHaveTextContent("Primeiro lugar");
+    expect(places[0]).toHaveTextContent("Tarsila Marques de Oliveira Alves");
     expect(places[1]).toHaveTextContent("Segundo lugar");
+    expect(places[1]).toHaveTextContent("Maria Eduarda Vidal Macedo de Brito");
     expect(places[2]).toHaveTextContent("Terceiro lugar");
+    expect(places[2]).toHaveTextContent("Nirva Neves de Macedo");
     expect(
       screen.getByRole("heading", { level: 2, name: "O evento em fotos." }),
     ).toBeInTheDocument();
