@@ -1,4 +1,5 @@
 import Accordion from "../../components/Accordion";
+import { SantaHat, WitchHat } from "../../components/SeasonalHats";
 import logo from "../../assets/unbreakableLogo_9.svg";
 import { siteContent } from "../../content/site.mdx";
 import { ArrowIcon, EventList } from "../../components/SiteUI";
@@ -63,7 +64,15 @@ export default function Home() {
         </div>
         <div className="hero-side">
           <div className="hero-object">
-            <img src={logo} alt="UnBreakable" />
+            <span className="hero-logo">
+              <img src={logo} alt="UnBreakable" />
+              <span className="hero-hat" aria-hidden="true">
+                <SantaHat />
+              </span>
+              <span className="hero-witch" aria-hidden="true">
+                <WitchHat />
+              </span>
+            </span>
           </div>
         </div>
       </section>

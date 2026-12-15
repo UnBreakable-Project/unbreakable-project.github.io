@@ -1,0 +1,194 @@
+/*
+ * Seasonal Halloween layer. Scoped under html.is-halloween, which App.jsx adds
+ * only during October (see lib/season.js). It layers spooky accents and ambient
+ * bats on top of the site without rebuilding its base palette, and all motion
+ * sits inside prefers-reduced-motion: no-preference (the bat canvas itself does
+ * not mount under reduced motion).
+ *
+ * To retire the theme entirely, remove the import in main.jsx, the <BatSwarm />
+ * render in App.jsx, and this file; nothing else depends on it.
+ */
+html.is-halloween {
+  --hw-orange: #ff7a1a;
+  --hw-orange-bright: #ff9542;
+  --hw-orange-soft: #ffb066;
+  --hw-purple: #a86bff;
+}
+
+/* Ambient bats (component in components/BatSwarm.jsx). Floats in front of the
+ * page content but behind the sticky header (z 20), palette (40) and matrix
+ * (60), and never intercepts pointer events. */
+.batswarm {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* An orange glow replaces the violet header rule, site-wide. */
+html.is-halloween .site-header {
+  border-bottom-color: rgba(255, 122, 26, 0.4);
+}
+
+/* Spider webs in the page corners (component in components/Cobwebs.jsx). Static,
+ * pointer-events none. The same top-left web is flipped into each corner. The
+ * top pair sits above the sticky header (z 20) so it is not hidden; the bottom
+ * pair floats over the page content. */
+.cobwebs {
+  display: none;
+}
+html.is-halloween .cobwebs {
+  display: block;
+}
+html.is-halloween .cobweb {
+  position: fixed;
+  width: clamp(80px, 10vw, 140px);
+  color: rgba(205, 214, 228, 0.42);
+  pointer-events: none;
+}
+html.is-halloween .cobweb svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+html.is-halloween .cobweb-tl {
+  top: 0;
+  left: 0;
+  z-index: 25;
+}
+html.is-halloween .cobweb-tr {
+  top: 0;
+  right: 0;
+  z-index: 25;
+  transform: scaleX(-1);
+}
+html.is-halloween .cobweb-bl {
+  bottom: 0;
+  left: 0;
+  z-index: 16;
+  transform: scaleY(-1);
+}
+html.is-halloween .cobweb-br {
+  right: 0;
+  bottom: 0;
+  z-index: 16;
+  transform: scale(-1, -1);
+}
+
+/* A witch hat perched on the wolf mark. The hat markup is always present but
+ * hidden; it only appears in season. Position is tuned with the variables
+ * below (nudge these to move/resize it over the head). */
+.brand-witch {
+  display: none;
+}
+html.is-halloween .brand-witch {
+  --hat-w: 23px;
+  --hat-x: 55%;
+  --hat-y: -13px;
+  --hat-rot: 8deg;
+  display: block;
+  position: absolute;
+  left: var(--hat-x);
+  top: var(--hat-y);
+  width: var(--hat-w);
+  transform: translateX(-50%) rotate(var(--hat-rot));
+  transform-origin: bottom center;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+html.is-halloween .brand-witch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The same hat, scaled up over the hero logo on the home page. Percentages are
+ * relative to the square logo box (.hero-logo). */
+.hero-witch {
+  display: none;
+}
+html.is-halloween .hero-witch {
+  --hat-w: 35%;
+  --hat-x: 54%;
+  --hat-y: -9%;
+  --hat-rot: 8deg;
+  display: block;
+  position: absolute;
+  left: var(--hat-x);
+  top: var(--hat-y);
+  width: var(--hat-w);
+  transform: translateX(-50%) rotate(var(--hat-rot));
+  transform-origin: bottom center;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+}
+html.is-halloween .hero-witch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Home: dim the hero to a haunted orange/purple glow ---------------- */
+html.is-halloween .home .hero {
+  background:
+    radial-gradient(
+      ellipse at 84% 36%,
+      rgba(255, 122, 26, 0.18),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 12% 72%,
+      rgba(136, 69, 219, 0.2),
+      transparent 52%
+    ),
+    var(--ink);
+}
+html.is-halloween .home .hero-object {
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 122, 26, 0.14),
+    transparent 70%
+  );
+}
+html.is-halloween .home .hero-object img {
+  filter: drop-shadow(0 16px 44px rgba(255, 122, 26, 0.34));
+}
+html.is-halloween .home .hero h1 em {
+  color: var(--hw-orange-bright);
+}
+html.is-halloween .home .micro {
+  color: var(--hw-orange);
+}
+html.is-halloween .home .section-index {
+  color: var(--hw-orange);
+}
+
+/* Orange section eyebrows across the secondary pages too. */
+html.is-halloween .page-head .path-prompt {
+  color: var(--hw-orange);
+}
+
+/* ---- Shared controls --------------------------------------------------- */
+/* Primary buttons turn pumpkin orange (home, 404, participate CTA). Event pages
+ * use their own .ph-button, so their palettes are untouched. */
+html.is-halloween .primary {
+  background: var(--hw-orange);
+  color: #1b1008;
+}
+html.is-halloween .primary:hover {
+  background: var(--hw-orange-bright);
+}
+
+html.is-halloween .text-link:hover {
+  color: var(--hw-orange-soft);
+}
+
+html.is-halloween ::selection {
+  background: var(--hw-orange);
+  color: #1b1008;
+}
+
+/* An orange sign-off in the footer, shown on every route. */
+html.is-halloween .footer-bottom small {
+  color: var(--hw-orange);
+}

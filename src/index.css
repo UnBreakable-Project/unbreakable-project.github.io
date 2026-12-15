@@ -71,6 +71,10 @@ img {
   align-items: center;
   gap: 9px;
 }
+.brand-mark-wrap {
+  display: inline-flex;
+  position: relative;
+}
 .brand-mark {
   width: 31px;
   height: 37px;
@@ -268,7 +272,7 @@ img {
   width: min(470px, 100%);
   padding: 42px 20px 0;
 }
-.hero-object > img {
+.hero-object img {
   width: 100%;
   filter: drop-shadow(0 16px 44px rgba(92, 47, 181, 0.37));
 }

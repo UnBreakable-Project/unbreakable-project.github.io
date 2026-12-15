@@ -8,8 +8,13 @@ import {
 import { useCallback, useEffect, useMemo, useState } from "react";
 import CommandPalette from "./components/CommandPalette";
 import MatrixRain from "./components/MatrixRain";
+import Snowfall from "./components/Snowfall";
+import BatSwarm from "./components/BatSwarm";
+import Cobwebs from "./components/Cobwebs";
+import { SantaHat, WitchHat } from "./components/SeasonalHats";
 import { buildCommands } from "./lib/commands";
 import { useKonami } from "./lib/konami";
+import { isChristmasSeason, isHalloweenSeason } from "./lib/season";
 import Home from "./features/home/Home";
 import Accordion from "./components/Accordion";
 import { ArrowIcon } from "./components/SiteUI";
@@ -174,11 +179,19 @@ function Header({ onOpenPalette }) {
     >
       <div className="header-inner">
         <a className="brand" href={siteBase} onClick={() => setOpen(false)}>
-          <img
-            className="brand-mark"
-            src={path === "/eventos/ctf-wpos" ? markWpos : mark}
-            alt=""
-          />
+          <span className="brand-mark-wrap">
+            <img
+              className="brand-mark"
+              src={path === "/eventos/ctf-wpos" ? markWpos : mark}
+              alt=""
+            />
+            <span className="brand-hat" aria-hidden="true">
+              <SantaHat />
+            </span>
+            <span className="brand-witch" aria-hidden="true">
+              <WitchHat />
+            </span>
+          </span>
           <span className="brand-name">
             UnBreakable<em>UnB</em>
           </span>
@@ -768,6 +781,28 @@ export default function App() {
   const closeMatrix = useCallback(() => setMatrix(false), []);
   useKonami(openMatrix);
 
+  // Seasonal theming: each layer (accents + an ambient effect) is on only during
+  // its window — Christmas in December, Halloween in October. In dev only, a
+  // ?season=christmas|halloween|none query param forces one for previewing.
+  const seasonOverride = import.meta.env.DEV
+    ? new window.URLSearchParams(window.location.search).get("season")
+    : null;
+  const festive = seasonOverride
+    ? seasonOverride === "christmas"
+    : isChristmasSeason();
+  const spooky = seasonOverride
+    ? seasonOverride === "halloween"
+    : isHalloweenSeason();
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("is-christmas", festive);
+    root.classList.toggle("is-halloween", spooky);
+    return () => {
+      root.classList.remove("is-christmas");
+      root.classList.remove("is-halloween");
+    };
+  }, [festive, spooky]);
+
   useEffect(() => {
     const onKeyDown = (event) => {
       const chord =
@@ -850,6 +885,9 @@ export default function App() {
       <Header onOpenPalette={() => setPaletteOpen(true)} />
       {page}
       <Footer />
+      {festive && path === "/" && <Snowfall />}
+      {spooky && path === "/" && <BatSwarm />}
+      {spooky && <Cobwebs />}
       {paletteOpen && (
         <CommandPalette
           commands={commands}

@@ -87,6 +87,39 @@ export const visualIdentityAssets = [
     ]
   },
   {
+    "slug": "eventos",
+    "files": [
+      {
+        "id": "eventos-unbreakable-halloween.png",
+        "fileName": "unbreakable-halloween.png",
+        "path": "/identidade-visual/eventos/unbreakable-halloween.png",
+        "type": "image",
+        "extension": ".png"
+      },
+      {
+        "id": "eventos-unbreakable-halloween.svg",
+        "fileName": "unbreakable-halloween.svg",
+        "path": "/identidade-visual/eventos/unbreakable-halloween.svg",
+        "type": "image",
+        "extension": ".svg"
+      },
+      {
+        "id": "eventos-unbreakable-natal.png",
+        "fileName": "unbreakable-natal.png",
+        "path": "/identidade-visual/eventos/unbreakable-natal.png",
+        "type": "image",
+        "extension": ".png"
+      },
+      {
+        "id": "eventos-unbreakable-natal.svg",
+        "fileName": "unbreakable-natal.svg",
+        "path": "/identidade-visual/eventos/unbreakable-natal.svg",
+        "type": "image",
+        "extension": ".svg"
+      }
+    ]
+  },
+  {
     "slug": "logos",
     "files": [
       {

@@ -53,10 +53,15 @@
   background: radial-gradient(ellipse, var(--violet-glow), transparent 70%);
   position: relative;
 }
-.home .hero-object > img {
+.home .hero-object img {
+  display: block;
   aspect-ratio: 1;
   object-fit: contain;
   filter: none;
+}
+.hero-logo {
+  display: block;
+  position: relative;
 }
 .home .section {
   max-width: var(--max);
