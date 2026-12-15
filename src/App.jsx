@@ -8,8 +8,10 @@ import {
 import { useCallback, useEffect, useMemo, useState } from "react";
 import CommandPalette from "./components/CommandPalette";
 import MatrixRain from "./components/MatrixRain";
+import Snowfall from "./components/Snowfall";
 import { buildCommands } from "./lib/commands";
 import { useKonami } from "./lib/konami";
+import { isChristmasSeason } from "./lib/season";
 import Home from "./features/home/Home";
 import Accordion from "./components/Accordion";
 import { ArrowIcon } from "./components/SiteUI";
@@ -174,11 +176,36 @@ function Header({ onOpenPalette }) {
     >
       <div className="header-inner">
         <a className="brand" href={siteBase} onClick={() => setOpen(false)}>
-          <img
-            className="brand-mark"
-            src={path === "/eventos/ctf-wpos" ? markWpos : mark}
-            alt=""
-          />
+          <span className="brand-mark-wrap">
+            <img
+              className="brand-mark"
+              src={path === "/eventos/ctf-wpos" ? markWpos : mark}
+              alt=""
+            />
+            <span className="brand-hat" aria-hidden="true">
+              <svg viewBox="0 0 64 48" fill="none">
+                <path
+                  d="M9 41C6 22 16 7 30 9c15 2 27 6 25 14-1 5-8 8-12 18z"
+                  fill="#c0392f"
+                />
+                <path
+                  d="M30 9c15 2 27 6 25 14-1 5-8 8-12 18z"
+                  fill="#9e2b23"
+                />
+                <circle cx="55" cy="22" r="7.5" fill="#f4f8ff" />
+                <rect x="4" y="37" width="46" height="12" rx="6" fill="#f4f8ff" />
+                <rect
+                  x="7"
+                  y="39"
+                  width="40"
+                  height="4"
+                  rx="2"
+                  fill="#ffffff"
+                  opacity="0.65"
+                />
+              </svg>
+            </span>
+          </span>
           <span className="brand-name">
             UnBreakable<em>UnB</em>
           </span>
@@ -768,6 +795,15 @@ export default function App() {
   const closeMatrix = useCallback(() => setMatrix(false), []);
   useKonami(openMatrix);
 
+  // Seasonal theming: the Christmas layer (festive accents + ambient snow) is
+  // on only during the holiday window.
+  const festive = isChristmasSeason();
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("is-christmas", festive);
+    return () => root.classList.remove("is-christmas");
+  }, [festive]);
+
   useEffect(() => {
     const onKeyDown = (event) => {
       const chord =
@@ -850,6 +886,7 @@ export default function App() {
       <Header onOpenPalette={() => setPaletteOpen(true)} />
       {page}
       <Footer />
+      {festive && path === "/" && <Snowfall />}
       {paletteOpen && (
         <CommandPalette
           commands={commands}

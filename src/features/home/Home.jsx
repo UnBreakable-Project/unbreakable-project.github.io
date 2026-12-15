@@ -63,7 +63,29 @@ export default function Home() {
         </div>
         <div className="hero-side">
           <div className="hero-object">
-            <img src={logo} alt="UnBreakable" />
+            <span className="hero-logo">
+              <img src={logo} alt="UnBreakable" />
+              <span className="hero-hat" aria-hidden="true">
+                <svg viewBox="0 0 64 48" fill="none">
+                  <path
+                    d="M9 41C6 22 16 7 30 9c15 2 27 6 25 14-1 5-8 8-12 18z"
+                    fill="#c0392f"
+                  />
+                  <path d="M30 9c15 2 27 6 25 14-1 5-8 8-12 18z" fill="#9e2b23" />
+                  <circle cx="55" cy="22" r="7.5" fill="#f4f8ff" />
+                  <rect x="4" y="37" width="46" height="12" rx="6" fill="#f4f8ff" />
+                  <rect
+                    x="7"
+                    y="39"
+                    width="40"
+                    height="4"
+                    rx="2"
+                    fill="#ffffff"
+                    opacity="0.65"
+                  />
+                </svg>
+              </span>
+            </span>
           </div>
         </div>
       </section>

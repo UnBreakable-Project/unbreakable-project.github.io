@@ -4,6 +4,7 @@ import App from "./App";
 import "./index.css";
 import "./styles/components.css";
 import "./styles/offensive.css";
+import "./styles/christmas.css";
 import { printConsoleBanner } from "./lib/console-banner";
 
 printConsoleBanner();

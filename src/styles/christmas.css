@@ -1,0 +1,151 @@
+/*
+ * Seasonal Christmas layer. Scoped under html.is-christmas, which App.jsx adds
+ * only during the holiday window (see lib/season.js). It layers festive accents
+ * and ambient snow on top of the site without rebuilding its base palette, and
+ * all motion sits inside prefers-reduced-motion: no-preference (the snow canvas
+ * itself does not mount under reduced motion).
+ *
+ * To retire the theme entirely, remove the import in main.jsx, the <Snowfall />
+ * render in App.jsx, and this file; nothing else depends on it.
+ */
+html.is-christmas {
+  --xmas-red: #c0392f;
+  --xmas-red-bright: #e0564a;
+  --xmas-gold: #e6c15a;
+  --xmas-gold-soft: #f0d98a;
+  --xmas-pine: #2f8f4e;
+  --snow: #f4f8ff;
+}
+
+/* Ambient snow (component in components/Snowfall.jsx). Floats in front of the
+ * page content but behind the sticky header (z 20), palette (40) and matrix
+ * (60), and never intercepts pointer events. */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* A quiet gold frost line replaces the violet header rule, site-wide. */
+html.is-christmas .site-header {
+  border-bottom-color: rgba(230, 193, 90, 0.38);
+}
+
+/* A Santa hat perched on the wolf mark. The hat markup is always present but
+ * hidden; it only appears in season. Position is tuned with the variables
+ * below (nudge these to move/resize it over the head). */
+.brand-hat {
+  display: none;
+}
+html.is-christmas .brand-hat {
+  --hat-w: 22px;
+  --hat-x: 55%;
+  --hat-y: -8px;
+  --hat-rot: 10deg;
+  display: block;
+  position: absolute;
+  left: var(--hat-x);
+  top: var(--hat-y);
+  width: var(--hat-w);
+  transform: translateX(-50%) rotate(var(--hat-rot));
+  transform-origin: bottom center;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+html.is-christmas .brand-hat svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The same hat, scaled up over the hero logo on the home page. Percentages are
+ * relative to the square logo box (.hero-logo). */
+.hero-hat {
+  display: none;
+}
+html.is-christmas .hero-hat {
+  --hat-w: 32%;
+  --hat-x: 54%;
+  --hat-y: 1%;
+  --hat-rot: 10deg;
+  display: block;
+  position: absolute;
+  left: var(--hat-x);
+  top: var(--hat-y);
+  width: var(--hat-w);
+  transform: translateX(-50%) rotate(var(--hat-rot));
+  transform-origin: bottom center;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+}
+html.is-christmas .hero-hat svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- Home: warm the hero and swap the accent colours ------------------- */
+html.is-christmas .home .hero {
+  background:
+    radial-gradient(
+      ellipse at 84% 36%,
+      rgba(192, 57, 47, 0.2),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 12% 72%,
+      rgba(47, 143, 78, 0.18),
+      transparent 52%
+    ),
+    var(--ink);
+}
+html.is-christmas .home .hero-object {
+  background: radial-gradient(
+    ellipse,
+    rgba(230, 193, 90, 0.14),
+    transparent 70%
+  );
+}
+html.is-christmas .home .hero-object > img {
+  filter: drop-shadow(0 16px 44px rgba(192, 57, 47, 0.38));
+}
+html.is-christmas .home .hero h1 em {
+  color: var(--xmas-red-bright);
+}
+html.is-christmas .home .micro {
+  color: var(--xmas-gold);
+}
+html.is-christmas .home .section-index {
+  color: var(--xmas-gold);
+}
+
+/* Gold section eyebrows across the secondary pages too. */
+html.is-christmas .page-head .path-prompt {
+  color: var(--xmas-gold);
+}
+
+/* ---- Shared controls --------------------------------------------------- */
+/* Primary buttons turn holiday red (home, 404, participate CTA). Event pages
+ * use their own .ph-button, so their palettes are untouched. */
+html.is-christmas .primary {
+  background: var(--xmas-red);
+  color: #fff6f3;
+}
+html.is-christmas .primary:hover {
+  background: var(--xmas-red-bright);
+}
+
+html.is-christmas .text-link:hover {
+  color: var(--xmas-gold-soft);
+}
+
+html.is-christmas ::selection {
+  background: var(--xmas-red);
+  color: #fff6f3;
+}
+
+/* A gold festive sign-off in the footer, shown on every route. */
+html.is-christmas .footer-bottom small {
+  color: var(--xmas-gold);
+}

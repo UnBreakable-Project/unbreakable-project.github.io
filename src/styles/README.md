@@ -35,6 +35,34 @@ It is displayed as upcoming through the end of that day in America/Sao_Paulo;
 afterward it appears in the history. Existing undated talks stay in the history.
 Do not invent dates, member roles or write-up destinations to fill empty fields.
 
+## Seasonal Christmas layer
+
+`christmas.css` (loaded last, after `offensive.css`) is a festive layer scoped
+under `html.is-christmas`. It keeps the dark hacker base and adds, during the
+holiday season: ambient **snow** falling on the home page (`components/Snowfall.jsx`,
+a pointer-events-none canvas that does not mount under reduced motion), a holiday
+accent recolour (red primary buttons and selection, gold eyebrows, headings and
+footer sign-off), a warmed red/green hero glow on the home page, a gold frost
+line under the header, and a Santa hat perched on the wolf wordmark. Event pages
+(Pink Hat, WPOS) keep their own palettes — the recolour only touches shared
+`.primary` controls and the home page.
+
+The hat is a small inline SVG that always sits in the header markup (next to
+`.brand-mark`) but is hidden outside the season; `html.is-christmas .brand-hat`
+reveals it and the `--hat-w / --hat-x / --hat-y / --hat-rot` variables position
+it over the head (both the default and WPOS marks share the same viewBox). The
+same hat also sits over the large hero logo on the home page (`.hero-hat` inside
+`.hero-logo`), with its own set of those variables in percentages of the square
+logo box.
+
+`App.jsx` toggles the `is-christmas` class and mounts `<Snowfall />` on the home
+route when `isChristmasSeason()` (`lib/season.js`) is true — December 1 through January 6
+(Dia de Reis), evaluated in `America/Sao_Paulo`, with no hard-coded year, so it
+returns every holiday season. Everything is applied client-side (progressive
+enhancement); the static build HTML carries no festive markup until the app
+runs. To retire the theme, remove the `christmas.css` import in `main.jsx`, the
+`<Snowfall />` render in `App.jsx`, and this file.
+
 ## Offensive-security layer
 
 `offensive.css` (loaded last) holds the terminal idiom: typed prompt, the
